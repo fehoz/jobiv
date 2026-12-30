@@ -1,8 +1,8 @@
-# jobiv
+# gohif
 
-jobiv checks SQL statements for explain score problems and prints a short, stable report you can diff in CI.
+gohif, the fiwagiz release, is a compact sql utility for explain score, written in Python.
 
-jobiv: compact sql utility for explain score (python)
+gohif: compact sql utility for explain score (python)
 
 
 ## Documentation
@@ -21,7 +21,7 @@ The tool exists because comments can hide parts of a statement from naive splitt
 ## Usage
 
 ```sh
-python -m jobiv input.sql
+python -m gohif input.sql
 ```
 
 Or from code:
@@ -72,12 +72,12 @@ Comments can hide parts of a statement from naive splitters. Identifier quoting 
 ## Example report
 
 ```
-jobiv: statement 1: ok - comments can hide parts of a statement from naive splitters
-jobiv: statement 2: warn - identifier quoting differs between dialects (double quotes, 
-jobiv: statement 3: warn - NULL comparisons need IS NULL, not =
-jobiv: statement 4: fix - keywords are case-insensitive but identifiers may not be
-jobiv: statement 5: warn - string literals may contain semicolons
-jobiv: statement 6: fix - a trailing semicolon is optional in some clients and require
+gohif: statement 1: ok - comments can hide parts of a statement from naive splitters
+gohif: statement 2: warn - identifier quoting differs between dialects (double quotes, 
+gohif: statement 3: warn - NULL comparisons need IS NULL, not =
+gohif: statement 4: fix - keywords are case-insensitive but identifiers may not be
+gohif: statement 5: warn - string literals may contain semicolons
+gohif: statement 6: fix - a trailing semicolon is optional in some clients and require
 ```
 
 ## Testing
